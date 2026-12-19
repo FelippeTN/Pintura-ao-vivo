@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+
+@theme {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --color-cream: #fbf6ee;
+  --color-linen: #f3e8d8;
+  --color-sand: #e7d5bd;
+  --color-clay: #c8775a;
+  --color-clay-deep: #9c5a3c;
+  --color-sage: #8fa58a;
+  --color-sage-deep: #5f7a5b;
+  --color-honey: #d9a65a;
+  --color-espresso: #3b2a22;
+  --color-cocoa: #6b5446;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-cream font-sans text-espresso antialiased;
+}
+
+::selection {
+  @apply bg-clay/30;
+}
+
+/* Textura de papel/tela por cima de tudo */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.photo-fallback {
+  background:
+    radial-gradient(circle at 30% 30%, #e9b48f 0, transparent 45%),
+    radial-gradient(circle at 70% 65%, #a9bfa3 0, transparent 50%),
+    radial-gradient(circle at 60% 20%, #f0d39a 0, transparent 40%),
+    #efe2cf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

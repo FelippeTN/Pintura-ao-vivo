@@ -6,9 +6,9 @@ Feita com React, Vite, Tailwind CSS e Framer Motion.
 ## Rodar localmente
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # gera a pasta dist/ para publicar
+pnpm install
+pnpm dev         # http://localhost:5173
+pnpm build       # gera a pasta dist/ para publicar
 ```
 
 ## Personalizar
@@ -27,4 +27,4 @@ O formulário de contato monta uma mensagem com os dados do evento e abre o What
 ## Publicar
 
 Qualquer hospedagem de site estático serve (Vercel, Netlify, GitHub Pages, Cloudflare Pages):
-comando de build `npm run build`, pasta de saída `dist`.
+comando de build `pnpm build`, pasta de saída `dist`.

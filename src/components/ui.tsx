@@ -1,92 +1,118 @@
-import { motion, type HTMLMotionProps } from 'framer-motion'
-import { useState, type ReactNode } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState, type ReactNode } from 'react'
+import type { Photo } from '../photos'
 
-export const ease = [0.22, 1, 0.36, 1] as const
+export const ease = [0.76, 0, 0.24, 1] as const
+export const easeOut = [0.22, 1, 0.36, 1] as const
 
-export function Reveal({
-  children,
-  delay = 0,
-  y = 28,
-  ...rest
-}: { children: ReactNode; delay?: number; y?: number } & HTMLMotionProps<'div'>) {
+/** Imagem que aparece suavemente quando carrega. */
+export function Img({ p, size = 'sm', className = '', eager = false }: { p: Photo; size?: 'sm' | 'lg'; className?: string; eager?: boolean }) {
+  const [loaded, setLoaded] = useState(false)
+  return (
+    <img
+      src={size === 'sm' ? p.sm : p.lg}
+      alt={p.alt}
+      width={p.w}
+      height={p.h}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      onLoad={() => setLoaded(true)}
+      className={`h-full w-full object-cover transition-opacity duration-1000 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+    />
+  )
+}
+
+/** Foto que se revela como uma cortina ao entrar na tela, com leve parallax. */
+export function RevealImage({
+  p,
+  size = 'sm',
+  className = '',
+  parallax = 40,
+  from = 'bottom',
+}: {
+  p: Photo
+  size?: 'sm' | 'lg'
+  className?: string
+  parallax?: number
+  from?: 'bottom' | 'left' | 'right'
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [-parallax, parallax])
+  const hidden = { bottom: 'inset(100% 0% 0% 0%)', left: 'inset(0% 100% 0% 0%)', right: 'inset(0% 0% 0% 100%)' }[from]
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      ref={ref}
+      className={`img-bg relative overflow-hidden ${className}`}
+      initial={{ clipPath: hidden }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+      viewport={{ once: true, margin: '-10% 0px' }}
+      transition={{ duration: 1.3, ease }}
+    >
+      <motion.div
+        className="absolute -inset-y-[60px] inset-x-0"
+        style={{ y }}
+        initial={{ scale: 1.25 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.8, ease: easeOut }}
+      >
+        <Img p={p} size={size} />
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/** Texto que sobe de dentro de uma máscara, linha por linha. */
+export function Lines({ lines, className = '', delay = 0, inView = true }: { lines: ReactNode[]; className?: string; delay?: number; inView?: boolean }) {
+  // O gatilho fica no contêiner: o texto escondido na máscara nunca "entra" na tela sozinho.
+  return (
+    <motion.span
+      className={`block ${className}`}
+      initial="hidden"
+      {...(inView ? { whileInView: 'show', viewport: { once: true, margin: '-40px' } } : { animate: 'show' })}
+    >
+      {lines.map((l, i) => (
+        <span key={i} className="block overflow-hidden pb-[0.08em]">
+          <motion.span
+            className="block"
+            variants={{ hidden: { y: '110%' }, show: { y: '0%' } }}
+            transition={{ duration: 1.1, delay: delay + i * 0.09, ease }}
+          >
+            {l}
+          </motion.span>
+        </span>
+      ))}
+    </motion.span>
+  )
+}
+
+export function FadeUp({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.8, delay, ease }}
-      {...rest}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.9, delay, ease: easeOut }}
     >
       {children}
     </motion.div>
   )
 }
 
-export function BrushUnderline({ className = '', color = 'var(--color-honey)' }: { className?: string; color?: string }) {
+export function SectionLabel({ n, children, light = false }: { n: string; children: ReactNode; light?: boolean }) {
   return (
-    <svg viewBox="0 0 300 24" preserveAspectRatio="none" className={className} aria-hidden>
-      <motion.path
-        d="M4 16 C 60 6, 120 20, 180 11 S 270 8, 296 13"
-        fill="none"
-        stroke={color}
-        strokeWidth="7"
-        strokeLinecap="round"
-        initial={{ pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 0.85 }}
+    <FadeUp className={`label flex items-center gap-4 ${light ? 'text-paper/60' : 'text-stone'}`}>
+      <span>({n})</span>
+      <motion.span
+        className={`h-px w-12 origin-left ${light ? 'bg-paper/40' : 'bg-ink/30'}`}
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 1.1, delay: 0.3, ease: 'easeInOut' }}
+        transition={{ duration: 1, delay: 0.2, ease }}
       />
-    </svg>
-  )
-}
-
-export function SectionHeading({
-  kicker,
-  title,
-  highlight,
-  text,
-  align = 'center',
-}: {
-  kicker: string
-  title: string
-  highlight?: string
-  text?: string
-  align?: 'center' | 'left'
-}) {
-  const center = align === 'center'
-  return (
-    <Reveal className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-xl'}>
-      <p className="font-hand text-2xl text-clay">{kicker}</p>
-      <h2 className="mt-1 font-display text-4xl leading-[1.1] font-medium tracking-tight text-balance text-espresso md:text-5xl">
-        {title}{' '}
-        {highlight && (
-          <span className="relative inline-block whitespace-nowrap italic">
-            {highlight}
-            <BrushUnderline className="absolute -bottom-1 left-0 -z-10 h-4 w-full" />
-          </span>
-        )}
-      </h2>
-      {text && <p className="mt-5 text-lg leading-relaxed text-pretty text-cocoa">{text}</p>}
-    </Reveal>
-  )
-}
-
-/** Imagem com fundo "aquarela" enquanto carrega ou se o arquivo não existir. */
-export function Photo({ src, alt, className = '', imgClassName = '' }: { src: string; alt: string; className?: string; imgClassName?: string }) {
-  const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading')
-  return (
-    <div className={`photo-fallback relative overflow-hidden ${className}`}>
-      {state !== 'error' && (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setState('ok')}
-          onError={() => setState('error')}
-          className={`h-full w-full object-cover transition-opacity duration-700 ${state === 'ok' ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
-        />
-      )}
-    </div>
+      <span>{children}</span>
+    </FadeUp>
   )
 }

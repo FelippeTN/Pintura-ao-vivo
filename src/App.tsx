@@ -1,33 +1,35 @@
 import { MotionConfig } from 'framer-motion'
-import { About, Marquee } from './components/About'
+import { useEffect } from 'react'
 import { Contact } from './components/Contact'
-import { Faq } from './components/Faq'
+import { Faq, Quote } from './components/Faq'
 import { FloatingWhatsApp, Footer } from './components/Footer'
 import { Gallery } from './components/Gallery'
 import { Hero } from './components/Hero'
-import { HowItWorks } from './components/HowItWorks'
+import { FullBleed, Intro } from './components/Intro'
 import { Navbar } from './components/Navbar'
-import { MomentToArt, Services } from './components/Services'
+import { Process } from './components/Process'
+import { Services } from './components/Services'
+import { startLenis } from './lenis'
 
 export default function App() {
+  useEffect(() => startLenis(), [])
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grain">
-        <Navbar />
-        <main>
-          <Hero />
-          <Marquee />
-          <About />
-          <Services />
-          <MomentToArt />
-          <HowItWorks />
-          <Gallery />
-          <Faq />
-          <Contact />
-        </main>
-        <Footer />
-        <FloatingWhatsApp />
-      </div>
+      <Navbar />
+      <main>
+        <Hero />
+        <Intro />
+        <FullBleed id="41" caption="Casamento no jardim" />
+        <Services />
+        <Process />
+        <Gallery />
+        <Quote />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
     </MotionConfig>
   )
 }

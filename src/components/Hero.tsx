@@ -1,164 +1,131 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, Heart, Sparkles } from 'lucide-react'
-import { useRef } from 'react'
-import { img, whatsappLink } from '../config'
-import { BrushUnderline, ease, Photo } from './ui'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { artist } from '../config'
+import { photo } from '../photos'
+import { ease, Lines } from './ui'
 
-const words = ['Seu', 'grande', 'dia,']
+const DURATION = 6500
+
+const slides = [
+  { p: photo('38'), pos: '62% 35%', caption: 'Ao vivo, no jardim' },
+  { p: photo('44'), pos: '50% 60%', caption: 'A obra final' },
+  { p: photo('25'), pos: '50% 30%', caption: 'O momento' },
+  { p: photo('28'), pos: '40% 50%', caption: 'Durante a cerimônia' },
+]
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
+  const [i, setI] = useState(0)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const yBack = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const yFront = useTransform(scrollYProgress, [0, 1], [0, -140])
-  const rotate = useTransform(scrollYProgress, [0, 1], [-4, 2])
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+
+  useEffect(() => {
+    const t = setTimeout(() => setI((n) => (n + 1) % slides.length), DURATION)
+    return () => clearTimeout(t)
+  }, [i])
+
+  // pré-carrega as próximas fotos
+  useEffect(() => {
+    slides.forEach((s) => {
+      const im = new Image()
+      im.src = s.p.lg
+    })
+  }, [])
 
   return (
-    <section id="inicio" ref={ref} className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
-      {/* manchas de tinta ao fundo */}
-      <motion.div
-        aria-hidden
-        className="absolute -top-24 -right-32 size-[520px] rounded-full bg-honey/25 blur-3xl"
-        animate={{ scale: [1, 1.08, 1], x: [0, -20, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        aria-hidden
-        className="absolute bottom-0 -left-40 size-[460px] rounded-full bg-sage/25 blur-3xl"
-        animate={{ scale: [1, 1.12, 1], y: [0, -30, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-[1.15fr_1fr] md:px-8">
-        <div>
-          <motion.p
-            initial={{ opacity: 0, rotate: -6, y: 10 }}
-            animate={{ opacity: 1, rotate: -3, y: 0 }}
-            transition={{ duration: 0.8, ease }}
-            className="inline-flex items-center gap-2 rounded-full bg-linen px-4 py-1.5 font-hand text-xl text-clay-deep"
-          >
-            <Sparkles className="size-4" /> arte acontecendo diante dos seus olhos
-          </motion.p>
-
-          <h1 className="mt-6 font-display text-[clamp(2.6rem,5.4vw,4.3rem)] leading-[1.02] font-medium tracking-tight text-balance">
-            {words.map((w, i) => (
-              <motion.span
-                key={w}
-                className="mr-[0.25em] inline-block"
-                initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease }}
-              >
-                {w}
-              </motion.span>
-            ))}
-            <br />
-            <motion.span
-              className="relative inline-block whitespace-nowrap italic text-clay"
-              initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.9, delay: 0.55, ease }}
-            >
-              pintado ao vivo.
-              <BrushUnderline className="absolute -bottom-4 left-0 h-4 w-full" color="var(--color-sage)" />
-            </motion.span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8, ease }}
-            className="mt-7 max-w-lg text-lg leading-relaxed text-pretty text-cocoa"
-          >
-            Enquanto vocês dançam, brindam e se emocionam, uma tela ganha vida no meio da festa. No final, vocês levam para casa uma obra de
-            arte única do momento mais especial da vida.
-          </motion.p>
-
+    <section id="inicio" ref={ref} className="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink text-paper">
+      <motion.div style={{ y }} className="absolute inset-0">
+        <AnimatePresence initial={false}>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.95, ease }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href="#contato"
-              className="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-4 font-semibold text-cream shadow-[0_14px_30px_-12px_rgba(156,90,60,0.7)] transition hover:-translate-y-0.5 hover:bg-clay-deep"
-            >
-              <Heart className="size-4 transition-transform group-hover:scale-125" /> Reservar minha data
-            </a>
-            <a href="#galeria" className="inline-flex items-center gap-2 rounded-full px-5 py-4 font-semibold text-espresso hover:bg-linen">
-              Ver obras <ArrowDown className="size-4" />
-            </a>
-          </motion.div>
-
-          <motion.ul
+            key={i}
+            className="absolute inset-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 1 }}
-            className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cocoa"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.6, ease: 'easeInOut' }}
           >
-            {['Casamentos', 'Noivados', '15 anos', 'Eventos corporativos'].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-honey" /> {t}
-              </li>
-            ))}
-          </motion.ul>
+            <motion.img
+              src={slides[i].p.lg}
+              alt={slides[i].p.alt}
+              className="h-full w-full object-cover"
+              style={{ objectPosition: slides[i].pos }}
+              initial={{ scale: 1.15 }}
+              animate={{ scale: 1.02 }}
+              transition={{ duration: DURATION / 1000 + 1.6, ease: 'linear' }}
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/35" />
+      </motion.div>
+
+      {/* cortina de entrada */}
+      <motion.div
+        className="absolute inset-0 z-20 bg-ink"
+        initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+        animate={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+        transition={{ duration: 1.2, delay: 0.2, ease }}
+      />
+
+      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-end px-6 pb-10 md:px-10 md:pb-14">
+        <motion.p
+          className="label mb-6 text-paper/80"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.3 }}
+        >
+          Casamentos · Eventos · Pintura em tela e aquarela
+        </motion.p>
+        <h1 className="font-serif text-[clamp(3.2rem,9vw,9.5rem)] leading-[0.88] font-light tracking-[-0.02em]">
+          <Lines inView={false} delay={1.1} lines={['A arte de', <em key="e">eternizar o</em>, 'grande dia']} />
+        </h1>
+
+        <div className="mt-10 flex items-end justify-between gap-6 border-t border-paper/25 pt-6">
+          <motion.p
+            className="max-w-sm text-sm leading-relaxed text-paper/80 md:text-base"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.7 }}
+          >
+            {artist.people.join(' e ')} pintam o seu casamento enquanto ele acontece. No fim da festa, o momento vira uma obra para a vida toda.
+          </motion.p>
+
+          <motion.div className="hidden items-end gap-8 md:flex" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.9 }}>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={i}
+                className="label text-paper/80"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.5 }}
+              >
+                {slides[i].caption}
+              </motion.span>
+            </AnimatePresence>
+            <div className="flex gap-2">
+              {slides.map((s, n) => (
+                <button key={s.p.id} onClick={() => setI(n)} className="group py-3" aria-label={`Foto ${n + 1}`}>
+                  <span className="relative block h-px w-12 overflow-hidden bg-paper/30">
+                    {n === i && (
+                      <motion.span
+                        className="absolute inset-0 origin-left bg-paper"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: DURATION / 1000, ease: 'linear' }}
+                      />
+                    )}
+                    {n < i && <span className="absolute inset-0 bg-paper/70" />}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <span className="label tabular-nums text-paper/80">
+              0{i + 1} / 0{slides.length}
+            </span>
+          </motion.div>
         </div>
-
-        {/* colagem de telas */}
-        <div className="relative mx-auto h-[460px] w-full max-w-[440px] md:h-[560px]">
-          <motion.div
-            style={{ y: yBack }}
-            initial={{ opacity: 0, x: 40, rotate: 8 }}
-            animate={{ opacity: 1, x: 0, rotate: 6 }}
-            transition={{ duration: 1.1, delay: 0.4, ease }}
-            className="absolute top-0 right-0 w-[58%] rounded-2xl bg-white p-2.5 pb-10 shadow-xl"
-          >
-            <Photo src={img.heroBack.src} alt={img.heroBack.alt} className="aspect-[4/5] rounded-xl" />
-            <span className="absolute bottom-2.5 left-0 w-full text-center font-hand text-lg text-cocoa">a obra pronta</span>
-          </motion.div>
-
-          <motion.div
-            style={{ y: yFront, rotate }}
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.25, ease }}
-            className="absolute top-16 left-0 w-[68%] rounded-2xl bg-white p-3 pb-12 shadow-2xl md:top-20"
-          >
-            <Photo src={img.heroFront.src} alt={img.heroFront.alt} className="aspect-[4/5] rounded-xl" />
-            <span className="absolute bottom-3 left-0 w-full text-center font-hand text-xl text-cocoa">pintando no meio da festa ♡</span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 1.1, ease }}
-            className="absolute right-2 bottom-4 md:bottom-10"
-          >
-            <motion.a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noreferrer"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-              className="grid size-28 place-items-center rounded-full bg-sage text-cream shadow-lg"
-              aria-label="Chamar no WhatsApp"
-            >
-              <svg viewBox="0 0 100 100" className="size-full">
-                <defs>
-                  <path id="circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" />
-                </defs>
-                <text fontSize="10" fill="currentColor" fontWeight="700">
-                  <textPath href="#circle" textLength="222" lengthAdjust="spacing">
-                    AGENDA ABERTA • FALE COMIGO •
-                  </textPath>
-                </text>
-              </svg>
-            </motion.a>
-            <span className="pointer-events-none absolute inset-0 grid place-items-center text-2xl">🎨</span>
-          </motion.div>
-        </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

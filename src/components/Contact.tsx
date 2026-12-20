@@ -1,26 +1,40 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Mail, MapPin, MessageCircle, Send } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
-import { artist, whatsappLink } from '../config'
-import { Reveal, SectionHeading } from './ui'
+import { useState, type FormEvent, type ReactNode } from 'react'
+import { artist, instagramLink, whatsappLink } from '../config'
+import { photo } from '../photos'
+import { ease, FadeUp, Lines, RevealImage, SectionLabel } from './ui'
 
-const eventTypes = ['Casamento', 'Noivado', 'Bodas', '15 anos', 'Batizado / chá', 'Corporativo', 'Outro']
+const eventTypes = ['Casamento', 'Noivado', 'Bodas', '15 anos', 'Corporativo', 'Outro']
+const servicesOpt = ['Tela ao vivo', 'Aquarelas', 'Os dois']
 
-export function InstagramIcon({ className = '' }: { className?: string }) {
+const field =
+  'w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-lg text-ink placeholder:text-stone/50 transition-colors focus:border-ink focus:ring-0 focus:outline-none'
+
+function Choice({ options, value, onChange, id }: { options: string[]; value: string; onChange: (v: string) => void; id: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-    </svg>
+    <div className="flex flex-wrap gap-x-6 gap-y-2">
+      {options.map((o) => (
+        <button type="button" key={o} onClick={() => onChange(o)} className={`relative pb-1 transition-colors ${value === o ? 'text-ink' : 'text-stone/70 hover:text-ink'}`} aria-pressed={value === o}>
+          {o}
+          {value === o && <motion.span layoutId={id} className="absolute inset-x-0 bottom-0 h-px bg-ink" transition={{ duration: 0.4, ease }} />}
+        </button>
+      ))}
+    </div>
   )
 }
 
-const field =
-  'w-full rounded-xl border border-sand bg-cream px-4 py-3 text-espresso placeholder:text-cocoa/50 transition focus:border-clay focus:ring-4 focus:ring-clay/15 focus:outline-none'
+function Field({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <label className={`block ${className}`}>
+      <span className="label text-stone">{label}</span>
+      {children}
+    </label>
+  )
+}
 
 export function Contact() {
   const [type, setType] = useState('Casamento')
+  const [service, setService] = useState('Tela ao vivo')
   const [sent, setSent] = useState(false)
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -28,12 +42,12 @@ export function Contact() {
     const d = new FormData(e.currentTarget)
     const date = String(d.get('date') || '')
     const lines = [
-      `Olá! Meu nome é ${d.get('name')} e quero um orçamento de pintura ao vivo 🎨`,
+      `Olá, Janine e Marcela! Meu nome é ${d.get('name')} e gostaria de um orçamento.`,
       '',
-      `• Evento: ${type}`,
-      date && `• Data: ${date.split('-').reverse().join('/')}`,
-      d.get('city') && `• Local/cidade: ${d.get('city')}`,
-      d.get('guests') && `• Convidados: ${d.get('guests')}`,
+      `Evento: ${type}`,
+      `Serviço: ${service}`,
+      date && `Data: ${date.split('-').reverse().join('/')}`,
+      d.get('city') && `Local: ${d.get('city')}`,
       d.get('message') && `\n${d.get('message')}`,
     ].filter(Boolean)
     window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener')
@@ -41,112 +55,88 @@ export function Contact() {
   }
 
   return (
-    <section id="contato" className="relative overflow-hidden py-24 md:py-32">
-      <div aria-hidden className="absolute top-20 -right-40 size-[480px] rounded-full bg-clay/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
-        <div>
-          <SectionHeading
-            align="left"
-            kicker="vamos criar juntos?"
-            title="Reserve a sua"
-            highlight="data"
-            text="Me conte um pouquinho sobre o seu evento. Respondo com carinho, disponibilidade e orçamento."
-          />
-          <Reveal delay={0.2} className="mt-10 flex flex-col gap-3">
-            <ContactLink href={whatsappLink()} icon={<MessageCircle className="size-5" />} label="WhatsApp" value="Resposta mais rápida" />
-            <ContactLink href={`https://instagram.com/${artist.instagram}`} icon={<InstagramIcon className="size-5" />} label="Instagram" value={`@${artist.instagram}`} />
-            <ContactLink href={`mailto:${artist.email}`} icon={<Mail className="size-5" />} label="E-mail" value={artist.email} />
-            <p className="mt-2 flex items-center gap-2 px-2 text-sm text-cocoa">
-              <MapPin className="size-4 text-clay" /> {artist.city}
-            </p>
-          </Reveal>
+    <section id="contato" className="bg-paper">
+      <div className="grid md:grid-cols-2">
+        <div className="relative h-[60vh] md:sticky md:top-0 md:h-screen">
+          <RevealImage p={photo('24')} size="lg" className="h-full" parallax={0} />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 pt-32 text-paper md:p-10">
+            <p className="font-serif text-3xl leading-tight font-light italic md:text-4xl">“Que o seu dia vire arte.”</p>
+          </div>
         </div>
 
-        <Reveal delay={0.1}>
-          <form onSubmit={onSubmit} className="relative rounded-[2rem] bg-linen p-6 shadow-[0_30px_60px_-30px_rgba(59,42,34,0.35)] md:p-9">
-            <span className="absolute -top-4 right-8 rotate-3 rounded-full bg-honey px-4 py-1 font-hand text-xl text-espresso shadow">orçamento sem compromisso</span>
+        <div className="px-6 py-24 md:px-14 md:py-32 lg:px-20">
+          <SectionLabel n="06">Contato</SectionLabel>
+          <h2 className="mt-8 font-serif text-[clamp(2.6rem,5vw,5rem)] leading-[0.95] font-light">
+            <Lines lines={['Vamos conversar', <em key="e">sobre o seu evento</em>]} />
+          </h2>
+          <FadeUp delay={0.2}>
+            <p className="mt-6 max-w-md leading-relaxed text-stone">
+              Conte um pouco sobre a data, o local e o que você imagina. Respondemos com disponibilidade e orçamento.
+            </p>
+          </FadeUp>
 
-            <fieldset>
-              <legend className="mb-3 text-sm font-semibold text-cocoa">Tipo de evento</legend>
-              <div className="flex flex-wrap gap-2">
-                {eventTypes.map((t) => (
-                  <button
-                    type="button"
-                    key={t}
-                    onClick={() => setType(t)}
-                    className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${type === t ? 'text-cream' : 'bg-cream text-cocoa hover:text-espresso'}`}
-                    aria-pressed={type === t}
-                  >
-                    {type === t && <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-clay" transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }} />}
-                    <span className="relative">{t}</span>
-                  </button>
-                ))}
+          <FadeUp delay={0.3}>
+            <form onSubmit={onSubmit} className="mt-14 space-y-10">
+              <div>
+                <span className="label text-stone">Tipo de evento</span>
+                <div className="mt-4 text-lg">
+                  <Choice id="ev" options={eventTypes} value={type} onChange={setType} />
+                </div>
               </div>
-            </fieldset>
+              <div>
+                <span className="label text-stone">Serviço</span>
+                <div className="mt-4 text-lg">
+                  <Choice id="sv" options={servicesOpt} value={service} onChange={setService} />
+                </div>
+              </div>
+              <div className="grid gap-10 sm:grid-cols-2">
+                <Field label="Nome">
+                  <input name="name" required placeholder="Seu nome" className={field} />
+                </Field>
+                <Field label="Data do evento">
+                  <input name="date" type="date" className={field} />
+                </Field>
+                <Field label="Local / cidade" className="sm:col-span-2">
+                  <input name="city" placeholder="Onde vai ser a festa?" className={field} />
+                </Field>
+                <Field label="Mensagem" className="sm:col-span-2">
+                  <textarea name="message" rows={3} placeholder="Estilo da festa, cena que gostaria na tela, dúvidas..." className={`${field} resize-none`} />
+                </Field>
+              </div>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <Label text="Seu nome">
-                <input name="name" required placeholder="Como posso te chamar?" className={field} />
-              </Label>
-              <Label text="Data do evento">
-                <input name="date" type="date" className={field} />
-              </Label>
-              <Label text="Local / cidade">
-                <input name="city" placeholder="Ex.: Fazenda Santa Luz, Campinas" className={field} />
-              </Label>
-              <Label text="Nº de convidados">
-                <input name="guests" inputMode="numeric" placeholder="Aproximado" className={field} />
-              </Label>
-              <Label text="Conte um pouco do seu sonho" className="sm:col-span-2">
-                <textarea name="message" rows={4} placeholder="Estilo da festa, cena que gostaria na tela, dúvidas..." className={`${field} resize-none`} />
-              </Label>
-            </div>
+              <button type="submit" className="group flex w-full items-center justify-between bg-ink px-8 py-6 text-paper transition-colors duration-500 hover:bg-bronze">
+                <span className="label">Enviar pelo WhatsApp</span>
+                <span className="text-xl transition-transform duration-500 group-hover:translate-x-2">→</span>
+              </button>
+              <AnimatePresence>
+                {sent && (
+                  <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-serif text-xl text-stone italic">
+                    Obrigada! Sua mensagem foi preparada no WhatsApp.
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </form>
+          </FadeUp>
 
-            <motion.button
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              type="submit"
-              className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-6 py-4 font-semibold text-cream transition-colors hover:bg-clay-deep"
-            >
-              <Send className="size-4" /> Enviar pelo WhatsApp
-            </motion.button>
-
-            <AnimatePresence>
-              {sent && (
-                <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 text-center font-hand text-xl text-sage-deep">
-                  Obrigada! Sua mensagem foi preparada no WhatsApp ♡
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </form>
-        </Reveal>
+          <FadeUp delay={0.1}>
+            <dl className="mt-20 border-t border-ink/15">
+              {[
+                ['WhatsApp', 'Conversar agora', whatsappLink()],
+                ['Instagram', `@${artist.instagram}`, instagramLink],
+                ['E-mail', artist.email, `mailto:${artist.email}`],
+              ].map(([k, v, href]) => (
+                <a key={k} href={href} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-6 border-b border-ink/15 py-5">
+                  <dt className="label text-stone">{k}</dt>
+                  <dd className="flex items-center gap-3 transition-colors group-hover:text-bronze">
+                    {v} <span className="transition-transform duration-500 group-hover:translate-x-1">↗</span>
+                  </dd>
+                </a>
+              ))}
+            </dl>
+            <p className="label mt-6 text-stone">{artist.city}</p>
+          </FadeUp>
+        </div>
       </div>
     </section>
-  )
-}
-
-function Label({ text, children, className = '' }: { text: string; children: React.ReactNode; className?: string }) {
-  return (
-    <label className={`flex flex-col gap-1.5 ${className}`}>
-      <span className="text-sm font-semibold text-cocoa">{text}</span>
-      {children}
-    </label>
-  )
-}
-
-function ContactLink({ href, icon, label, value }: { href: string; icon: React.ReactNode; label: string; value: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="group flex items-center gap-4 rounded-2xl border border-sand/70 bg-cream p-4 transition hover:-translate-y-0.5 hover:border-clay/40 hover:shadow-md"
-    >
-      <span className="grid size-12 place-items-center rounded-xl bg-linen text-clay transition-colors group-hover:bg-clay group-hover:text-cream">{icon}</span>
-      <span>
-        <span className="block font-display text-lg font-medium">{label}</span>
-        <span className="text-sm text-cocoa">{value}</span>
-      </span>
-    </a>
   )
 }

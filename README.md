@@ -13,7 +13,7 @@ pnpm build       # gera a pasta dist/ para publicar
 
 ## Personalizar
 
-- `src/config.ts`: nome, WhatsApp (só números, com DDI e DDD), e-mail, Instagram e cidade.
+- `src/config.ts`: nomes, WhatsApp (só números, com DDI e DDD), e-mail, Instagram e cidade.
 - `src/photos.ts`: lista de fotos do portfólio, com categoria (telas, aquarelas, bastidores,
   momentos), tamanho original e descrição. A ordem da lista é a ordem na galeria.
 
@@ -21,7 +21,7 @@ As fotos ficam em `public/fotos/`, cada uma em dois tamanhos: `ID-sm.webp` (900 
 e `ID-lg.webp` (2200 px, tela cheia e ampliação). Para adicionar uma foto, gere os dois arquivos
 e inclua uma linha em `src/photos.ts`.
 
-O formulário de contato monta uma mensagem com os dados do evento e abre o WhatsApp da artista.
+O formulário de contato monta uma mensagem com os dados do evento e abre o WhatsApp das artistas.
 
 ## Publicar
 

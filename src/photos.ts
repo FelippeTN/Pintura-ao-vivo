@@ -37,7 +37,7 @@ const raw: [string, Category, number, number, string][] = [
   ['11', 'aquarelas', 1800, 2400, 'Aquarelas expostas na mesa do evento'],
   ['18', 'aquarelas', 1077, 1615, 'Aquarelas pintadas à mesa'],
 
-  ['38', 'bastidores', 1600, 2400, 'A artista pintando no jardim ao entardecer'],
+  ['38', 'bastidores', 1600, 2400, 'Pintando no jardim ao entardecer'],
   ['28', 'bastidores', 1600, 2400, 'Pintando durante a cerimônia na estufa'],
   ['02', 'bastidores', 1800, 2400, 'Pinceladas ao lado do espaço da cerimônia'],
   ['27', 'bastidores', 1600, 2400, 'Pintando entre os convidados'],

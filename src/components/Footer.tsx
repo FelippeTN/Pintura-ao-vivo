@@ -43,20 +43,25 @@ export function Footer() {
         </div>
 
         <div className="mt-24 overflow-hidden">
-          <motion.p
-            className="font-serif text-[15.5vw] leading-[0.8] font-light tracking-[-0.03em] whitespace-nowrap md:text-[13vw]"
-            initial={{ y: '100%' }}
-            whileInView={{ y: '0%' }}
+          <motion.div
+            className="font-serif text-[12vw] leading-[0.9] font-light tracking-[-0.03em] whitespace-nowrap md:text-[9.5vw]"
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true }}
-            transition={{ duration: 1.4, ease }}
           >
-            {artist.name}
-          </motion.p>
+            {[artist.people[0], <em key="e">& {artist.people[1]}</em>].map((l, i) => (
+              <span key={i} className="block overflow-hidden pb-[0.14em]">
+                <motion.span className="block" variants={{ hidden: { y: '100%' }, show: { y: '0%' } }} transition={{ duration: 1.4, delay: i * 0.12, ease }}>
+                  {l}
+                </motion.span>
+              </span>
+            ))}
+          </motion.div>
         </div>
 
         <div className="label mt-10 flex flex-col justify-between gap-4 border-t border-paper/15 pt-6 text-paper/50 md:flex-row">
           <span>
-            © {year} {artist.name} · {artist.role}
+            © {year} {artist.names} · {artist.role}
           </span>
           <span className="flex gap-8">
             <a href={instagramLink} target="_blank" rel="noreferrer" className="hover:text-paper">

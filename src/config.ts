@@ -1,8 +1,9 @@
 // Edite aqui os dados da artista. Tudo no site lê deste arquivo.
 
 export const artist = {
-  // Nome lido na assinatura das aquarelas: confirme a grafia.
-  name: 'Marcela Simões',
+  names: 'Janine Justen & Marcela Nalim',
+  short: 'Janine & Marcela',
+  people: ['Janine Justen', 'Marcela Nalim'],
   role: 'Pintura ao vivo',
   city: 'Casamentos e eventos em todo o Brasil',
   // Só números, com DDI + DDD. Ex.: 5511999999999

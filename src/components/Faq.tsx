@@ -14,19 +14,19 @@ const faqs = [
   },
   {
     q: 'Como funcionam as aquarelas dos convidados?',
-    a: 'Monto uma mesa na festa e pinto retratos em aquarela dos convidados, ao vivo ou a partir de uma foto no celular. Cada um leva sua arte para casa.',
+    a: 'Montamos uma mesa na festa e pintamos retratos em aquarela dos convidados, ao vivo ou a partir de uma foto no celular. Cada um leva sua arte para casa.',
   },
   {
     q: 'Quanto espaço preciso reservar no local?',
-    a: 'Um canto de mais ou menos 2 × 2 metros, com boa iluminação e perto da ação. Levo cavalete, tintas e proteção para o piso.',
+    a: 'Um canto de mais ou menos 2 × 2 metros, com boa iluminação e perto da ação. Levamos cavalete, tintas e proteção para o piso.',
   },
   {
     q: 'A tela fica pronta no mesmo dia?',
     a: 'A maior parte sim. Depois do evento a obra vai para o ateliê para os acabamentos finais e a secagem, e é entregue pronta para pendurar.',
   },
   {
-    q: 'Atende fora da cidade?',
-    a: 'Sim. Atendo eventos em outras cidades e estados. Os custos de deslocamento são combinados no orçamento.',
+    q: 'Vocês atendem fora da cidade?',
+    a: 'Sim. Atendemos eventos em outras cidades e estados. Os custos de deslocamento são combinados no orçamento.',
   },
 ]
 
@@ -47,7 +47,7 @@ export function Quote() {
           </p>
           <FadeUp delay={0.3}>
             <p className="mt-10 max-w-md leading-relaxed text-stone">
-              A reação de quem vê a própria história em tela é o que me move. Uma peça feita à mão, que atravessa gerações e conta, do jeito mais
+              A reação de quem vê a própria história em tela é o que nos move. Uma peça feita à mão, que atravessa gerações e conta, do jeito mais
               afetivo, como foi aquele dia.
             </p>
           </FadeUp>

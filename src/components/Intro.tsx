@@ -58,7 +58,7 @@ export function Intro() {
             </motion.div>
             <FadeUp className="max-w-sm">
               <p className="leading-relaxed text-stone">
-                Sou {artist.name}. Levo cavalete, tintas e pincéis para o seu evento e pinto ao vivo a cena que vocês escolherem: o altar,
+                Somos {artist.people.join(' e ')}. Levamos cavalete, tintas e pincéis para o seu evento e pintamos ao vivo a cena que vocês escolherem: o altar,
                 a primeira dança, o salão cheio. Os convidados acompanham a tela nascer, e vocês levam para casa uma memória que se pode
                 tocar.
               </p>

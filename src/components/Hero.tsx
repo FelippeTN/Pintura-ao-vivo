@@ -87,7 +87,7 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.7 }}
           >
-            {artist.name} pinta o seu casamento enquanto ele acontece. No fim da festa, o momento vira uma obra para a vida toda.
+            {artist.people.join(' e ')} pintam o seu casamento enquanto ele acontece. No fim da festa, o momento vira uma obra para a vida toda.
           </motion.p>
 
           <motion.div className="hidden items-end gap-8 md:flex" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.9 }}>

@@ -42,7 +42,7 @@ export function Contact() {
     const d = new FormData(e.currentTarget)
     const date = String(d.get('date') || '')
     const lines = [
-      `Olá, ${artist.name.split(' ')[0]}! Meu nome é ${d.get('name')} e gostaria de um orçamento.`,
+      `Olá, Janine e Marcela! Meu nome é ${d.get('name')} e gostaria de um orçamento.`,
       '',
       `Evento: ${type}`,
       `Serviço: ${service}`,
@@ -71,7 +71,7 @@ export function Contact() {
           </h2>
           <FadeUp delay={0.2}>
             <p className="mt-6 max-w-md leading-relaxed text-stone">
-              Conte um pouco sobre a data, o local e o que você imagina. Respondo com disponibilidade e orçamento.
+              Conte um pouco sobre a data, o local e o que você imagina. Respondemos com disponibilidade e orçamento.
             </p>
           </FadeUp>
 

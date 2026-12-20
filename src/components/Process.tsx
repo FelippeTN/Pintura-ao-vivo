@@ -4,9 +4,9 @@ import { photo } from '../photos'
 import { Img, Lines, SectionLabel } from './ui'
 
 const steps = [
-  { id: '41', n: 'I', title: 'O cenário', text: 'Chego cedo, estudo a luz e o espaço da cerimônia.' },
-  { id: '35', n: 'II', title: 'O cavalete', text: 'Monto meu canto perto da ação, sem atrapalhar ninguém.' },
-  { id: '40', n: 'III', title: 'O momento', text: 'Observo o casal e guardo os gestos que importam.' },
+  { id: '41', n: 'I', title: 'O cenário', text: 'Chegamos cedo e estudamos a luz e o espaço da cerimônia.' },
+  { id: '35', n: 'II', title: 'O cavalete', text: 'Montamos nosso canto perto da ação, sem atrapalhar ninguém.' },
+  { id: '40', n: 'III', title: 'O momento', text: 'Observamos o casal e guardamos os gestos que importam.' },
   { id: '38', n: 'IV', title: 'As pinceladas', text: 'A tela ganha forma enquanto a festa acontece.' },
   { id: '36', n: 'V', title: 'A paleta', text: 'As cores saem do próprio dia: flores, céu, luzes.' },
   { id: '42', n: 'VI', title: 'Sob as luzes', text: 'Os convidados param, olham, comentam.' },

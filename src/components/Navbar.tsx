@@ -35,7 +35,7 @@ export function Navbar() {
       >
         <nav className={`mx-auto flex h-20 max-w-[1500px] items-center justify-between px-6 md:px-10 ${light ? 'text-paper' : 'text-ink'}`}>
           <a href="#inicio" className="leading-none" onClick={() => setOpen(false)}>
-            <span className="block font-serif text-2xl tracking-tight">{artist.name}</span>
+            <span className="block font-serif text-2xl tracking-tight">{artist.short}</span>
             <span className="label mt-1 block text-[9px] opacity-70">{artist.role}</span>
           </a>
 

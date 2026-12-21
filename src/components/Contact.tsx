@@ -58,7 +58,7 @@ export function Contact() {
     <section id="contato" className="bg-paper">
       <div className="grid md:grid-cols-2">
         <div className="relative h-[60vh] md:sticky md:top-0 md:h-screen">
-          <RevealImage p={photo('24')} size="lg" className="h-full" parallax={0} />
+          <RevealImage p={photo('24')} size="lg" className="h-full" parallax={0} position="50% 0%" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 pt-32 text-paper md:p-10">
             <p className="font-serif text-3xl leading-tight font-light italic md:text-4xl">“Que o seu dia vire arte.”</p>
           </div>

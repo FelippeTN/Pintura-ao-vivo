@@ -6,7 +6,20 @@ export const ease = [0.76, 0, 0.24, 1] as const
 export const easeOut = [0.22, 1, 0.36, 1] as const
 
 /** Imagem que aparece suavemente quando carrega. */
-export function Img({ p, size = 'sm', className = '', eager = false }: { p: Photo; size?: 'sm' | 'lg'; className?: string; eager?: boolean }) {
+export function Img({
+  p,
+  size = 'sm',
+  className = '',
+  eager = false,
+  position,
+}: {
+  p: Photo
+  size?: 'sm' | 'lg'
+  className?: string
+  eager?: boolean
+  /** Enquadramento (object-position), ex.: '50% 0%' para manter o topo. */
+  position?: string
+}) {
   const [loaded, setLoaded] = useState(false)
   return (
     <img
@@ -17,6 +30,7 @@ export function Img({ p, size = 'sm', className = '', eager = false }: { p: Phot
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onLoad={() => setLoaded(true)}
+      style={position ? { objectPosition: position } : undefined}
       className={`h-full w-full object-cover transition-opacity duration-1000 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
     />
   )
@@ -29,35 +43,44 @@ export function RevealImage({
   className = '',
   parallax = 40,
   from = 'bottom',
+  position,
 }: {
   p: Photo
   size?: 'sm' | 'lg'
   className?: string
   parallax?: number
   from?: 'bottom' | 'left' | 'right'
+  /** Enquadramento (object-position) da foto. */
+  position?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [-parallax, parallax])
   const hidden = { bottom: 'inset(100% 0% 0% 0%)', left: 'inset(0% 100% 0% 0%)', right: 'inset(0% 0% 0% 100%)' }[from]
+  // O gatilho fica num contêiner sem recorte: com clip-path inset(100%) a área visível
+  // seria zero e a revelação podia nunca disparar (ex.: ao pular direto para a seção).
   return (
     <motion.div
       ref={ref}
-      className={`img-bg relative overflow-hidden ${className}`}
-      initial={{ clipPath: hidden }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+      className={`relative overflow-hidden ${className}`}
+      initial="hidden"
+      whileInView="show"
       viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 1.3, ease }}
     >
       <motion.div
-        className="absolute -inset-y-[60px] inset-x-0"
-        style={{ y }}
-        initial={{ scale: 1.25 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.8, ease: easeOut }}
+        className="img-bg absolute inset-0 overflow-hidden"
+        variants={{ hidden: { clipPath: hidden }, show: { clipPath: 'inset(0% 0% 0% 0%)' } }}
+        transition={{ duration: 1.3, ease }}
       >
-        <Img p={p} size={size} />
+        <motion.div
+          // sem parallax, a foto não precisa de sobra acima e abaixo (que cortaria o topo)
+          className={`absolute inset-x-0 ${parallax ? '-inset-y-[60px]' : 'inset-y-0'}`}
+          style={{ y }}
+          variants={{ hidden: { scale: 1.25 }, show: { scale: 1 } }}
+          transition={{ duration: 1.8, ease: easeOut }}
+        >
+          <Img p={p} size={size} position={position} />
+        </motion.div>
       </motion.div>
     </motion.div>
   )

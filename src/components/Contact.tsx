@@ -121,10 +121,12 @@ export function Contact() {
           <FadeUp delay={0.1}>
             <dl className="mt-20 border-t border-ink/15">
               {[
-                ['WhatsApp', 'Conversar agora', whatsappLink()],
+                ['WhatsApp', artist.whatsappDisplay, whatsappLink()],
                 ['Instagram', `@${artist.instagram}`, instagramLink],
                 ['E-mail', artist.email, `mailto:${artist.email}`],
-              ].map(([k, v, href]) => (
+              ]
+                .filter(([, v]) => v)
+                .map(([k, v, href]) => (
                 <a key={k} href={href} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-6 border-b border-ink/15 py-5">
                   <dt className="label text-stone">{k}</dt>
                   <dd className="flex items-center gap-3 transition-colors group-hover:text-bronze">

@@ -75,8 +75,12 @@ export const photos: Photo[] = raw.map(([id, cat, w, h, alt]) => ({
   lg: `/fotos/${id}-lg.webp`,
 }))
 
-// Fotos deitadas em alta resolução (originais de 4032 a 6720 px), para telas grandes.
-export const hiRes = (id: '32' | '41' | '44') => ({
+// Fotos deitadas em alta resolução (originais de 2948 a 6720 px), para telas grandes.
+export const hiResIds = ['32', '41', '44', '47'] as const
+export type HiResId = (typeof hiResIds)[number]
+export const isHiRes = (id: string): id is HiResId => (hiResIds as readonly string[]).includes(id)
+
+export const hiRes = (id: HiResId) => ({
   src: `/fotos/${id}-hero-2880.webp`,
   srcSet: `/fotos/${id}-hero-1600.webp 1600w, /fotos/${id}-hero-2880.webp 2880w`,
 })

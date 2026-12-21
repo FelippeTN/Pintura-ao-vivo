@@ -20,7 +20,7 @@ export default function App() {
       <main>
         <Hero />
         <Intro />
-        <FullBleed id="41" caption="Casamento no jardim" />
+        <FullBleed id="47" caption="Pintado ao vivo" />
         <Services />
         <Process />
         <Gallery />

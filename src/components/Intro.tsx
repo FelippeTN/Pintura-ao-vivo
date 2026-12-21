@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useRef } from 'react'
 import { artist } from '../config'
-import { photo } from '../photos'
+import { hiRes, photo } from '../photos'
 import { FadeUp, Img, RevealImage, SectionLabel } from './ui'
 
 const statement =
@@ -84,7 +84,11 @@ export function FullBleed({ id, caption, height = 'h-[75vh] md:h-[110vh]' }: { i
   return (
     <div ref={ref} className={`img-bg relative overflow-hidden ${height}`}>
       <motion.div style={{ y, scale }} className="absolute -inset-y-[12%] inset-x-0">
-        <Img p={p} size="lg" />
+        {id === '41' ? (
+          <img {...hiRes('41')} sizes="100vw" alt={p.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        ) : (
+          <Img p={p} size="lg" />
+        )}
       </motion.div>
       {caption && (
         <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/50 to-transparent px-6 pt-24 pb-6 text-paper md:px-10">

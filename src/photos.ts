@@ -75,6 +75,12 @@ export const photos: Photo[] = raw.map(([id, cat, w, h, alt]) => ({
   lg: `/fotos/${id}-lg.webp`,
 }))
 
+// Fotos deitadas em alta resolução (originais de 4032 a 6720 px), para telas grandes.
+export const hiRes = (id: '32' | '41' | '44') => ({
+  src: `/fotos/${id}-hero-2880.webp`,
+  srcSet: `/fotos/${id}-hero-1600.webp 1600w, /fotos/${id}-hero-2880.webp 2880w`,
+})
+
 const byId = Object.fromEntries(photos.map((p) => [p.id, p])) as Record<string, Photo>
 export const photo = (id: string) => byId[id]
 

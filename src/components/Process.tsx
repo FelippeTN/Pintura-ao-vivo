@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useLayoutEffect, useRef, useState } from 'react'
+import { useIsDesktop } from '../hooks'
 import { photo } from '../photos'
 import { Img, Lines, SectionLabel } from './ui'
 
@@ -13,17 +14,6 @@ const steps = [
   { id: '43', n: 'VII', title: 'Os detalhes', text: 'Acabamentos finais com calma, no ateliê.' },
   { id: '44', n: 'VIII', title: 'A obra', text: 'Um casamento inteiro, guardado numa tela.' },
 ]
-
-function useIsDesktop() {
-  const [d, setD] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches)
-  useLayoutEffect(() => {
-    const m = window.matchMedia('(min-width: 768px)')
-    const on = () => setD(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return d
-}
 
 function Card({ s, i }: { s: (typeof steps)[number]; i: number }) {
   const p = photo(s.id)

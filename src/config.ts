@@ -7,9 +7,11 @@ export const artist = {
   role: 'Pintura ao vivo',
   city: 'Casamentos e eventos em todo o Brasil',
   // Só números, com DDI + DDD. Ex.: 5511999999999
-  whatsapp: '5500000000000',
-  email: 'contato@seudominio.com.br',
-  instagram: 'seuinstagram',
+  whatsapp: '5521969048474',
+  whatsappDisplay: '(21) 96904-8474',
+  // Deixe vazio para esconder o e-mail no site.
+  email: '',
+  instagram: 'janine_justen_pinturaaovivo',
 }
 
 export const whatsappLink = (text = 'Olá! Vi seu site e quero saber mais sobre a pintura ao vivo.') =>

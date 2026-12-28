@@ -6,6 +6,8 @@ export const artist = {
   people: ['Janine Justen', 'Marcela Nalim'],
   role: 'Pintura ao vivo',
   city: 'Casamentos e eventos em todo o Brasil',
+  // Valor mínimo de qualquer contratação.
+  minPrice: 'R$ 5.000',
   // Só números, com DDI + DDD. Ex.: 5511999999999
   whatsapp: '5521969048474',
   whatsappDisplay: '(21) 96904-8474',

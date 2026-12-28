@@ -71,7 +71,8 @@ export function Contact() {
           </h2>
           <FadeUp delay={0.2}>
             <p className="mt-6 max-w-md leading-relaxed text-stone">
-              Conte um pouco sobre a data, o local e o que você imagina. Respondemos com disponibilidade e orçamento.
+              Conte um pouco sobre a data, o local e o que você imagina. Respondemos com disponibilidade e orçamento.{' '}
+              <strong className="font-medium text-ink">Investimento a partir de {artist.minPrice}.</strong>
             </p>
           </FadeUp>
 
@@ -129,7 +130,7 @@ export function Contact() {
                 .map(([k, v, href]) => (
                 <a key={k} href={href} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-6 border-b border-ink/15 py-5">
                   <dt className="label text-stone">{k}</dt>
-                  <dd className="flex items-center gap-3 transition-colors group-hover:text-bronze">
+                  <dd className="flex items-center gap-3 wrap-anywhere transition-colors group-hover:text-bronze">
                     {v} <span className="transition-transform duration-500 group-hover:translate-x-1">↗</span>
                   </dd>
                 </a>

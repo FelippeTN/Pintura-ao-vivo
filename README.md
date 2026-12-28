@@ -13,7 +13,7 @@ pnpm build       # gera a pasta dist/ para publicar
 
 ## Personalizar
 
-- `src/config.ts`: nomes, WhatsApp (só números, com DDI e DDD), e-mail, Instagram e cidade.
+- `src/config.ts`: nomes, valor mínimo, WhatsApp (só números, com DDI e DDD), e-mail, Instagram e cidade.
 - `src/photos.ts`: lista de fotos do portfólio, com categoria (telas, aquarelas, bastidores,
   momentos), tamanho original e descrição. A ordem da lista é a ordem na galeria.
 

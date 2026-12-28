@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { artist } from '../config'
 import { photo, type Photo } from '../photos'
 import { FadeUp, Img, Lines, RevealImage, SectionLabel } from './ui'
 
@@ -18,9 +19,11 @@ const services: Service[] = [
     title: ['Tela pintada', 'ao vivo'],
     text: 'A cena mais marcante do evento pintada em tela, diante dos convidados: o altar, a entrada, a primeira dança. Uma obra única que nasce no ritmo da festa.',
     details: [
-      ['Técnica', 'Tinta sobre tela'],
+      ['A obra', 'Uma obra de arte inspirada em uma história de amor'],
+      ['Técnica', 'Óleo ou acrílica sobre tela especial'],
       ['Cena', 'Escolhida com o casal'],
-      ['Entrega', 'Após os acabamentos no ateliê'],
+      ['Entrega', 'Inclui retoques no ateliê'],
+      ['Investimento', `A partir de ${artist.minPrice}`],
     ],
     main: photo('47'),
     detail: photo('43'),
@@ -33,6 +36,7 @@ const services: Service[] = [
       ['Técnica', 'Aquarela sobre papel'],
       ['Ritmo', 'Retratos feitos na hora'],
       ['Para', 'Casais, famílias e amigos'],
+      ['Investimento', `A partir de ${artist.minPrice}`],
     ],
     main: photo('50'),
     detail: photo('51'),
@@ -68,7 +72,7 @@ function ServiceRow({ s, flip }: { s: Service; flip: boolean }) {
           <dl className="mt-10 border-t border-ink/15">
             {s.details.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 border-b border-ink/15 py-4">
-                <dt className="label text-stone">{k}</dt>
+                <dt className="label shrink-0 text-stone">{k}</dt>
                 <dd className="text-right text-sm">{v}</dd>
               </div>
             ))}

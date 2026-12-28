@@ -33,8 +33,8 @@ const services: Service[] = [
     title: ['Aquarelas', 'dos convidados'],
     text: 'Retratos em aquarela pintados na hora, durante a festa. Cada convidado leva para casa uma lembrança feita à mão, que ninguém mais tem.',
     details: [
-      ['Técnica', 'Aquarela sobre papel'],
-      ['Ritmo', 'Retratos feitos na hora'],
+      ['Técnica', 'Aquarela sobre papel 300g'],
+      ['Ritmo', 'Durante todo o evento'],
       ['Para', 'Casais, famílias e amigos'],
       ['Investimento', `A partir de ${artist.minPrice}`],
     ],

@@ -13,7 +13,7 @@ pnpm build       # gera a pasta dist/ para publicar
 
 ## Personalizar
 
-- `src/config.ts`: nomes, valor mínimo, WhatsApp (só números, com DDI e DDD), e-mail, Instagram e cidade.
+- `src/config.ts`: endereço do site (`siteUrl`, usado no SEO), nomes, valor mínimo, WhatsApp (só números, com DDI e DDD), e-mail, Instagram e cidade.
 - `src/photos.ts`: lista de fotos do portfólio, com categoria (telas, aquarelas, bastidores,
   momentos), tamanho original e descrição. A ordem da lista é a ordem na galeria.
 
@@ -27,3 +27,7 @@ O formulário de contato monta uma mensagem com os dados do evento e abre o What
 
 Qualquer hospedagem de site estático serve (Vercel, Netlify, GitHub Pages, Cloudflare Pages):
 comando de build `pnpm build`, pasta de saída `dist`.
+
+O build também grava o conteúdo do site no HTML e gera `robots.txt`, `sitemap.xml` e os dados para
+buscadores (`src/entry-server.tsx` e `prerender.mjs`). Título e descrição do Google ficam em `index.html`;
+a imagem de compartilhamento é `public/og.jpg`.

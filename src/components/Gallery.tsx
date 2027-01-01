@@ -5,7 +5,7 @@ import { lenis } from '../lenis'
 import { ease, Img, Lines, SectionLabel } from './ui'
 
 function useColumns() {
-  const get = () => (window.innerWidth >= 1024 ? 3 : 2)
+  const get = () => (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 3 : 2)
   const [n, setN] = useState(get)
   useEffect(() => {
     const on = () => setN(get())

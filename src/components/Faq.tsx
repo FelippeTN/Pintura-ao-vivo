@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { photo } from '../photos'
 import { ease, FadeUp, Lines, RevealImage, SectionLabel } from './ui'
@@ -80,13 +80,10 @@ export function Faq() {
                     +
                   </motion.span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={{ duration: 0.5, ease }} className="overflow-hidden">
-                      <p className="max-w-xl pb-8 pl-12 leading-relaxed text-stone">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* a resposta fica sempre na página, mesmo fechada, para os buscadores lerem */}
+                <motion.div initial={false} animate={{ height: isOpen ? 'auto' : 0 }} transition={{ duration: 0.5, ease }} className="overflow-hidden" aria-hidden={!isOpen}>
+                  <p className="max-w-xl pb-8 pl-12 leading-relaxed text-stone">{f.a}</p>
+                </motion.div>
               </FadeUp>
             )
           })}

@@ -1,5 +1,8 @@
 // Edite aqui os dados da artista. Tudo no site lê deste arquivo.
 
+// Endereço oficial do site, sem barra no final. Troque aqui se comprar um domínio próprio.
+export const siteUrl = 'https://pintura-ao-vivo.vercel.app'
+
 export const artist = {
   names: 'Janine Justen & Marcela Nalim',
   short: 'Janine & Marcela',

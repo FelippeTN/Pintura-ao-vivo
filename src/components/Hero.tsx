@@ -64,20 +64,23 @@ export function Hero() {
       {/* fotos: troca com fade, sem zoom */}
       <motion.div style={{ y }} className="absolute inset-0">
         <AnimatePresence initial={false}>
-          <motion.img
-            key={s.id + (desktop ? 'd' : 'm')}
-            src={s.src}
-            srcSet={s.srcSet}
-            sizes="100vw"
-            alt={s.alt}
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: s.pos }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: 'easeInOut' }}
-          />
+          {/* fora do HTML do build: lá não se sabe se a tela é celular ou computador */}
+          {typeof window !== 'undefined' && (
+            <motion.img
+              key={s.id + (desktop ? 'd' : 'm')}
+              src={s.src}
+              srcSet={s.srcSet}
+              sizes="100vw"
+              alt={s.alt}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: s.pos }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.4, ease: 'easeInOut' }}
+            />
+          )}
         </AnimatePresence>
       </motion.div>
 
@@ -95,11 +98,13 @@ export function Hero() {
         <div className="grid items-end gap-10 md:grid-cols-12">
           {/* texto principal */}
           <div className="md:col-span-7">
-            <motion.p className="label text-paper/75" {...fadeIn(0.3)}>
-              Pintura ao vivo · Casamentos e eventos
-            </motion.p>
-            <h1 className="mt-5 font-serif text-[clamp(2.7rem,5.4vw,5.75rem)] leading-[0.95] font-light tracking-[-0.015em]">
-              <Lines inView={false} delay={0.4} lines={['A arte de eternizar', <em key="e">o seu grande dia</em>]} />
+            <h1>
+              <motion.span className="label block text-paper/75" {...fadeIn(0.3)}>
+                Pintura ao vivo · Casamentos e eventos
+              </motion.span>{' '}
+              <span className="mt-5 block font-serif text-[clamp(2.7rem,5.4vw,5.75rem)] leading-[0.95] font-light tracking-[-0.015em]">
+                <Lines inView={false} delay={0.4} lines={['A arte de eternizar', <em key="e">o seu grande dia</em>]} />
+              </span>
             </h1>
             <motion.p className="mt-6 max-w-md leading-relaxed text-paper/80" {...fadeIn(0.9)}>
               {artist.people.join(' e ')} pintam o seu casamento enquanto ele acontece. No fim da festa, o momento vira uma obra para a vida
